@@ -1,0 +1,36 @@
+# docker-compose.yml
+# Sobe a infraestrutura que o projeto precisa: PostgreSQL (persistencia) e Redis (broker das filas).
+# A aplicacao (API e worker) roda FORA do Docker, no seu Node local, e se conecta nessas portas.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: eventbridge_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: eventbridge
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Garante que o Postgres esteja pronto antes de considerar o servico "healthy"
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eventbridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: eventbridge_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

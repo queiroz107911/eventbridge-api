@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Variaveis de ambiente (segredos) - o .env real NUNCA vai pro Git
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Cobertura de testes
+coverage/
+
+# Build / cache
+dist/
+build/
+.cache/
+
+# Editores / SO
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Arquivos pessoais / de contexto (nao fazem parte do projeto publico)
+APRENDER.md
+CLAUDE.md
+.claude/
